@@ -1,0 +1,48 @@
+@baseUrl = http://localhost:3000/api/v1
+
+### 1. Health check y métricas de caché
+GET {{baseUrl}}/health
+
+### 2. Crear contacto
+POST {{baseUrl}}/contacts
+Content-Type: application/json
+
+{
+  "firstName": "Laura",
+  "lastName": "Sánchez",
+  "email": "laura.sanchez@example.com",
+  "phones": [
+    { "label": "mobile", "number": "+1-809-555-0190", "isPrimary": true },
+    { "label": "work", "number": "+1-809-555-0191", "isPrimary": false }
+  ],
+  "address": {
+    "street": "Av. 27 de Febrero 150",
+    "city": "Santo Domingo",
+    "state": "Distrito Nacional",
+    "country": "República Dominicana",
+    "zipCode": "10105"
+  },
+  "category": "work",
+  "tags": ["vip", "mongodb", "redis"],
+  "company": "DataLabs",
+  "jobTitle": "Database Engineer",
+  "isFavorite": true
+}
+
+### 3. Listar contactos (1ra vez -> X-Cache: MISS, 2da vez -> X-Cache: HIT)
+GET {{baseUrl}}/contacts?category=work&sortBy=lastName&order=asc
+
+### 4. Búsqueda de texto (índice de texto)
+GET {{baseUrl}}/contacts?q=TechCorp
+
+### 5. Agregación 1: Estadísticas por categoría
+GET {{baseUrl}}/contacts/stats/by-category
+
+### 6. Agregación 2: Top etiquetas más usadas
+GET {{baseUrl}}/contacts/stats/tags?limit=5
+
+### 7. Agregación 3: Resumen general ($facet)
+GET {{baseUrl}}/contacts/stats/summary
+
+### 8. Métricas de Redis
+GET {{baseUrl}}/cache/stats
